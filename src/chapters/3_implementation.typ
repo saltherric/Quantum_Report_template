@@ -2,11 +2,20 @@
 
 ...
 
-#include "6_implementation/1_a.typ"
-#include "6_implementation/2_b.typ"
+== Challenge Analysis <sec_challenge_analysis>
 
-#pagebreak(weak: true)
+...
 
-== Development Environment Requirements <sec_dev_env>
+== Project Architecture <sec_project_architecture>
+
+...
+
+== Tool and Technology Requirements <sec_tool_technology_requirements>
+
+=== Technologies <sec_technologies>
+
+...
+
+=== Tools <sec_tools>
 
 ...

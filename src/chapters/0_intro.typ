@@ -1,24 +1,14 @@
-#import "../func/utils.typ": body-font, body-font-size, under-construction
+#import "../func/utils.typ": body-font, body-font-size
 
 #show raw: it => text(font: body-font, size: body-font-size, it.text)
 #show outline.entry: it => {
   show text: set text(fill: black)
   it
 }
-#counter(page).update(1)
+// #counter(page).update(1)
 
-= ACKNOWLEDGEMENT
-...
 
-#[
-  // write khmer text in this block
-  #set text(lang: "km")
-  = មូលន័យសង្ខេប
-
-  ...
-
-]
-
+#set heading(outlined: false)
 = ABSTRACT
 
 ...
@@ -33,6 +23,7 @@
   depth: 3,
 )
 
+#set heading(outlined: true)
 = LIST OF FIGURES
 #outline(target: figure.where(kind: image), title: none)
 
@@ -52,6 +43,3 @@
   ),
   [CADT], [Cambodia Academy of Digital Technology],
 )
-
-= LIST OF APPENDICES
-#outline(target: figure.where(kind: "appendix"), title: none)

@@ -3,13 +3,3 @@
 = LITERATURE REVIEW <ch_literature>
 
 ...
-
-== Existing Systems Analysis
-
-...
-
-#pagebreak(weak: true)
-
-== Summary
-
-...

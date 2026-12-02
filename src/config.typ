@@ -6,7 +6,7 @@
 
 // CLARIFY: cover/approval pages come from report-header.docx -> out/report-header.pdf,
 // overlaid onto the body's first N pages by build.py. Must match the docx's page count.
-#let header-page-count = 3
+#let header-page-count = 1
 
 // -- Fonts --
 // CONFIGURE: must be installed on the machine running `typst compile`.
