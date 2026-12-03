@@ -15,13 +15,14 @@ Optional:
 
 The report is built from two pieces:
 
-### Header (cover pages)
-`src/report-header.docx` — fill in project title, logo, names, dates, then
-export it as PDF to `out/report-header.pdf`.
+### Header (cover page)
+`src/report-cover.typ` — edit the project title, names, lecturer, and date.
+`build.py` compiles this Typst cover to `out/report-header.pdf` before building
+the body and overlays it onto the leading placeholder page.
 
 > [!note]
-> This exists as a separate Word doc because CADT's cover/approval
-pages needed a specific Word layout.
+> `src/report-header.docx` is retained as a legacy CADT layout reference; the
+current build uses the Typst cover source.
 
 ### Body (everything else)
 Entry point: `src/report.typ`. Chapters live under `src/chapters/`; add,
@@ -31,11 +32,13 @@ remove or reorder them by editing the `#include`s in `report.typ`.
 `src/config.typ` is the place for
 title, fonts, colors, spacing, and heading-numbering format.
 
-**Important:** `config.header-page-count` must match `report-header.docx`'s
-page count. `report.typ` derives its leading blank pages from it, and
-`build.py` warns if `report-header.pdf`'s actual page count disagrees.
+**Important:** `config.header-page-count` must match the generated
+`out/report-header.pdf` page count. `report.typ` derives its leading blank
+pages from it, and `build.py` warns if the counts disagree.
 
-The existing chapters are CADT-specific example content.
+The report chapters are project-specific drafts based on the supplied brief;
+replace marked gaps with verified implementation and experiment evidence
+before submission.
 
 ## Building
 
@@ -49,7 +52,7 @@ uv run build --name X   # output to X.pdf instead of report.pdf
 ## Reuse checklist
 
 - [ ] `src/config.typ` — title, fonts, colors, numbering format, `header-page-count`
-- [ ] `src/report-header.docx` — cover/approval content, re-export to `out/report-header.pdf`
+- [ ] `src/report-cover.typ` — cover title, names, lecturer, and date
 - [ ] `src/chapters/*.typ` — replace example content
 - [ ] `src/references.bib` — replace citations
 - [ ] `pyproject.toml` — project `name`/`description`

@@ -1,11 +1,11 @@
 // Default report values.
 
 // -- Document --
-// CONFIGURE: PDF metadata title. NOT the cover page (that's report-header.docx).
-#let title = "YOUR PROJECT TITLE"
+// PDF metadata and cover-page title.
+#let title = "A Comparative Study of Classical and Quantum Solvers for University Timetabling"
 
-// CLARIFY: cover/approval pages come from report-header.docx -> out/report-header.pdf,
-// overlaid onto the body's first N pages by build.py. Must match the docx's page count.
+// The generated cover PDF is overlaid onto the body's first N pages by build.py.
+// Keep this count equal to the page count of src/report-cover.typ.
 #let header-page-count = 1
 
 // -- Fonts --
@@ -54,8 +54,8 @@
 // CONFIGURE: default is CADT's 3-tier scheme: level 1 -> top-format,
 // levels 2-3 -> sub-format, level >= deep-level -> deep-format (numbers
 // before deep-level are dropped).
-#let numbered-header-top-format = "I.1.1."
-#let numbered-header-sub-format = "1.1.1."
+#let numbered-header-top-format = "I."
+#let numbered-header-sub-format = "1.1."
 #let numbered-header-deep-format = "a.1."
 #let numbered-header-deep-level = 4
 

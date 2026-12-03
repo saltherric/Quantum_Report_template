@@ -15,11 +15,9 @@
     // widen the number column when any number hits double digits, so "10."
     // doesn't collide with the heading text
     let has-double-digits = heading-nums.any(n => n >= 10)
-
     let base-indent = if it.level <= 2 { 0.5in } else if has-double-digits {
       0.65in
     } else { 0.5in }
-
     let (align_at, indent_at) = if it.level <= 3 {
       (0cm, base-indent)
     } else {

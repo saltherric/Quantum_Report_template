@@ -31,9 +31,10 @@
   )
   show table: set par(justify: false)
   show table.header: set align(center + horizon)
+  show table.header: set text(weight: "bold")
   show table: it => context {
     block(
-      radius: 8pt,
+      radius: 0pt,
       stroke: table-border,
       clip: true,
       it,

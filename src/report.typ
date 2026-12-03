@@ -15,20 +15,23 @@
 //=============================================================================
 // Global styling
 #show: main-style
-#set page(numbering: "I")
+#show figure.where(kind: image): set block(breakable: false)
+#set page(numbering: "1")
 #show: centered-unnumbered-header
+#counter(page).update(1)
 #include "chapters/0_intro.typ"
 
 #set page(numbering: "1")
 #show: numbered-header
-#counter(page).update(1)
 
 // CONFIGURE: add/remove/reorder chapters here; each is numbered (level-1 heading).
 //============================= Editable ======================================
 #include "chapters/1_introduction.typ"
 #include "chapters/2_literature.typ"
-#include "chapters/3_implementation.typ"
-#include "chapters/4_conclusion.typ"
+#include "chapters/3_background.typ"
+#include "chapters/4_tech_stack.typ"
+#include "chapters/5_implementation.typ"
+#include "chapters/7_conclusion.typ"
 //=============================================================================
 
 #set heading(numbering: none)

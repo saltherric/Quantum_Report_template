@@ -1,19 +1,4 @@
-#import "../func/utils.typ": body-font, body-font-size
-
-#show raw: it => text(font: body-font, size: body-font-size, it.text)
-#show outline.entry: it => {
-  show text: set text(fill: black)
-  it
-}
-// #counter(page).update(1)
-
-
 #set heading(outlined: false)
-= ABSTRACT
-
-...
-
-
 = TABLE OF CONTENTS
 #outline(
   title: none,
@@ -29,17 +14,3 @@
 
 = LIST OF TABLES
 #outline(target: figure.where(kind: table), title: none)
-
-
-= LIST OF ABBREVIATIONS
-
-#table(
-  columns: (1fr, 3fr),
-  inset: 10pt,
-  align: center,
-  table.header(
-    [*Abbreviation*], [*Explanation*],
-    repeat: false,
-  ),
-  [CADT], [Cambodia Academy of Digital Technology],
-)
