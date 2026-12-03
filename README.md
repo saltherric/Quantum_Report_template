@@ -16,13 +16,13 @@ Optional:
 The report is built from two pieces:
 
 ### Header (cover page)
-`src/report-cover.typ` — edit the project title, names, lecturer, and date.
-`build.py` compiles this Typst cover to `out/report-header.pdf` before building
-the body and overlays it onto the leading placeholder page.
+`out/report-header.pdf` — replace or edit this PDF with your cover page.
+`build.py` overlays it onto the body's leading placeholder page and does not
+regenerate or overwrite it.
 
 > [!note]
 > `src/report-header.docx` is retained as a legacy CADT layout reference; the
-current build uses the Typst cover source.
+current build uses `out/report-header.pdf`.
 
 ### Body (everything else)
 Entry point: `src/report.typ`. Chapters live under `src/chapters/`; add,
@@ -32,7 +32,7 @@ remove or reorder them by editing the `#include`s in `report.typ`.
 `src/config.typ` is the place for
 title, fonts, colors, spacing, and heading-numbering format.
 
-**Important:** `config.header-page-count` must match the generated
+**Important:** `config.header-page-count` must match the
 `out/report-header.pdf` page count. `report.typ` derives its leading blank
 pages from it, and `build.py` warns if the counts disagree.
 
@@ -52,7 +52,7 @@ uv run build --name X   # output to X.pdf instead of report.pdf
 ## Reuse checklist
 
 - [ ] `src/config.typ` — title, fonts, colors, numbering format, `header-page-count`
-- [ ] `src/report-cover.typ` — cover title, names, lecturer, and date
+- [ ] `out/report-header.pdf` — replace with the cover PDF
 - [ ] `src/chapters/*.typ` — replace example content
 - [ ] `src/references.bib` — replace citations
 - [ ] `pyproject.toml` — project `name`/`description`

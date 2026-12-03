@@ -16,7 +16,6 @@ from watchdog.events import FileSystemEventHandler
 ROOT_DIR = Path(__file__).resolve().parent
 OUT_DIR = ROOT_DIR / "out"
 BODY_TYP = ROOT_DIR / "src" / "report.typ"
-HEADER_TYP = ROOT_DIR / "src" / "report-cover.typ"
 CONFIG_TYP = ROOT_DIR / "src" / "config.typ"
 BODY_PDF = OUT_DIR / "report-body.pdf"
 HEADER_PDF = OUT_DIR / "report-header.pdf"
@@ -78,10 +77,11 @@ class BuildOrchestrator:
         if self.strict:
             cmd[2:2] = ["--pdf-standard", "ua-1"]
         try:
-            subprocess.run(
-                ["typst", "compile", str(HEADER_TYP), str(HEADER_PDF)],
-                check=True,
-            )
+            if not HEADER_PDF.is_file():
+                raise FileNotFoundError(
+                    f"Header PDF not found: {HEADER_PDF}. "
+                    "Place the cover PDF there before building."
+                )
             subprocess.run(cmd, check=True)
             self.merge_pdfs()
         except subprocess.CalledProcessError:
