@@ -3,8 +3,6 @@
 
 University course timetabling assigns classes to time slots while avoiding lecturer, room, student group, and availability conflicts. This project compares brute force, branch and bound, Grover Adaptive Search (GAS), and the Quantum Approximate Optimization Algorithm (QAOA) on a real UniTime benchmark using one shared cost function. A data pipeline selected an instance with eight classes and four time slots. Of 65,536 possible timetables, four are valid. Branch and bound proves the minimum cost of 3 after visiting 345 search nodes, while brute force evaluates all 65,536 schedules. A quantum oracle built from cost rules was checked against the classical evaluator. GAS found the optimum in all three runs on the main instance, averaging 91.7 oracle calls. QAOA with three layers found the optimum in three of five runs and used shallower circuits. At an error rate of 10⁻³ for gates acting on two qubits, Grover circuits lost their signal while shallow QAOA retained more of its ideal success rate. At this scale, classical search was faster; the simulator results do not show a quantum advantage.
 
-*Keywords:* university timetabling, UniTime, branch and bound, Grover Adaptive Search, QAOA, quantum simulation, noise mitigation.
-
 = LIST OF ABBREVIATIONS
 #v(-0.75em)
 #block(above: 0pt, below: 0pt)[
