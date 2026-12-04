@@ -1,8 +1,8 @@
 // Default report values.
 
 // -- Document --
-// PDF metadata and cover-page title.
-#let title = "A Comparative Study of Classical and Quantum Solvers for University Timetabling"
+// PDF metadata title.
+#let title = "Timetable Optimization"
 
 // The editable header PDF is overlaid onto the body's first N pages by build.py.
 // Keep this count equal to the page count of out/report-header.pdf.

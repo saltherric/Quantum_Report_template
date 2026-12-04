@@ -22,7 +22,7 @@ This section summarizes the software, libraries, and dataset used in the project
 #tech-entry(
   "../media/technologies/python-logo.png",
   "Python logo",
-  [Python 3.14 is the main implementation language. The data pipeline prepares the UniTime records, while the shared model evaluates schedules for both classical and quantum methods. The same environment also runs the experiments and API, which keeps the reported outputs tied to the solver implementation rather than a separate calculation.],
+  [Python 3.14 runs the data pipeline, shared schedule evaluator, classical and quantum solvers, experiments, and API.],
 )
 
 === Quantum Framework
@@ -38,13 +38,13 @@ This section summarizes the software, libraries, and dataset used in the project
 #tech-entry(
   "../media/technologies/numpy-logo.svg",
   "NumPy logo",
-  [NumPy is used for numerical post-processing of measured state and bitstring data. In this project that includes calculations needed by measurement-error correction and the zero-noise extrapolation analysis.],
+  [NumPy is used to process measured state and bitstring data. In this project, it supports the correction of measurement errors and the analysis of extrapolation to zero noise.],
 )
 
 #tech-entry(
   "../media/technologies/matplotlib-logo.svg",
   "Matplotlib logo",
-  [Matplotlib is the plotting library used to turn the saved experiment outputs into figures. Plots should be regenerated from the corresponding run data so that a displayed rate or comparison can be traced back to the experiment.],
+  [Matplotlib generates the figures from saved experiment results, linking the displayed rates and comparisons to the underlying run data.],
 )
 
 === API and User Interface
@@ -58,7 +58,7 @@ This section summarizes the software, libraries, and dataset used in the project
 #tech-entry(
   "../media/technologies/react-logo.svg",
   "React logo",
-  [React, Vite, and TypeScript form the project's web dashboard stack. The dashboard is integrated with the backend API and provides controls for GAS, QAOA, and branch-and-bound, but a full browser walkthrough remains unverified. It is outside the solver experiments, so its status does not affect the reported results.],
+  [React, Vite, and TypeScript form the project's web dashboard stack. The dashboard is integrated with the backend API and provides controls for GAS, QAOA, and branch and bound. The experiments evaluate solver behavior directly, so dashboard interaction is outside the reported results.],
 )
 
 === Testing and Development Tools
@@ -66,19 +66,19 @@ This section summarizes the software, libraries, and dataset used in the project
 #tech-entry(
   "../media/technologies/pytest-logo.png",
   "pytest logo",
-  [pytest runs the project's automated checks. The tests cover data validation, agreement between the shared cost function and solver outputs, oracle behavior, and experiment interfaces; 134 tests pass.],
+  [pytest runs automated checks for data validation, agreement between the shared cost function and solver outputs, oracle behavior, and experiment interfaces.],
 )
 
 #tech-entry(
   "../media/technologies/vscode-logo.svg",
   "Visual Studio Code logo",
-  [Visual Studio Code is the team's editor for working with the Python implementation and Typst report. The Typst build can be run from the project environment to regenerate the PDF after report changes.],
+  [Visual Studio Code is the team's development environment for the Python implementation and Typst report.],
 )
 
 #tech-entry(
   "../media/technologies/github-mark.png",
   "GitHub logo",
-  [GitHub hosts the project repository and development history. Feature branches and reviewed changes keep experiment and implementation updates traceable.],
+  [GitHub hosts the project repository and its version-controlled source code and experiment updates.],
 )
 
 === Timetable Data Source
@@ -86,5 +86,5 @@ This section summarizes the software, libraries, and dataset used in the project
 #tech-entry(
   "../media/technologies/unitime-logo.png",
   "UniTime logo",
-  [The Purdue Computer Science Fall 2007 dataset provides the classes, rooms, student-group relationships, availability, and time preferences used here. The selected records remain real benchmark data; missing instructor values are handled without assigning unrelated classes a shared artificial instructor.],
+  [The project uses the Purdue Computer Science Fall 2007 dataset for class, room, student group, availability, and time preference records.],
 )

@@ -4,7 +4,7 @@ This review covers the research most relevant to the project: course timetabling
 
 == Timetabling and Classical Search
 
-Course timetabling combines many interacting constraints, and prior work reviews a range of exact and heuristic approaches @chen2021. This project uses the Purdue Computer Science Fall 2007 benchmark published by UniTime rather than synthetic data @unitime. Brute force gives an exact reference on the selected small instance; branch-and-bound prunes partial schedules only when their lower bound cannot improve the best complete schedule found.
+Course timetabling combines many interacting constraints, and prior work reviews exact and heuristic approaches @chen2021. This project uses the Purdue Computer Science Fall 2007 benchmark published by UniTime rather than synthetic data @unitime. Brute force gives an exact reference on the selected small instance. Branch and bound prunes a partial schedule only when its lower bound cannot improve the best complete schedule found.
 
 == Quantum Search and Optimization
 
@@ -14,6 +14,6 @@ QAOA alternates cost and mixing operations, with a classical optimizer selecting
 
 == Noise and Project Scope
 
-Gate errors limit the useful depth of near-term quantum circuits @preskill2018. This study tests zero-noise extrapolation with gate folding @giurgica2020 and measurement-error correction using calibration data @bravyi2021. These techniques can improve estimated rates, but they do not verify an individual noisy sample.
+Gate errors limit the useful depth of quantum circuits @preskill2018. This study tests extrapolation to zero noise using gate folding @giurgica2020 and correction for measurement errors using calibration data @bravyi2021. These techniques can improve estimated rates, but they do not verify an individual noisy sample.
 
-The cited work describes the component methods; this project compares them on one real-data instance with a shared cost function and exact classical reference. The small simulated experiments assess implementation and resource trade-offs; they do not establish an advantage on larger problems.
+These studies inform the methods tested here. The experiments use one instance drawn from real data, a shared cost function, and an exact classical baseline. Their small simulated scale does not support conclusions about larger problems.

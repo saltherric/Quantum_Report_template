@@ -11,7 +11,10 @@
 }
 
 //============================= Editable ======================================
-#set document(title: config.title)
+#set document(
+  title: config.title,
+  author: "Kong Visal; Hong Layeang; Eang Haysan; Soun Sokhunmony",
+)
 //=============================================================================
 // Global styling
 #show: main-style
