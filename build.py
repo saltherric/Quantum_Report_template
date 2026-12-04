@@ -1,6 +1,5 @@
-# Builds report.pdf from two pieces: the Typst-compiled body (src/report.typ)
-# and the Typst-compiled cover (src/report-cover.typ),
-# overlaid onto the body's leading blank pages. See config.typ for why.
+# Builds report.pdf from the Typst-compiled body and the editable header PDF
+# in out/report-header.pdf, overlaid onto the body's leading blank pages.
 
 import logging
 import re
@@ -16,7 +15,6 @@ from watchdog.events import FileSystemEventHandler
 ROOT_DIR = Path(__file__).resolve().parent
 OUT_DIR = ROOT_DIR / "out"
 BODY_TYP = ROOT_DIR / "src" / "report.typ"
-HEADER_TYP = ROOT_DIR / "src" / "report-cover.typ"
 CONFIG_TYP = ROOT_DIR / "src" / "config.typ"
 BODY_PDF = OUT_DIR / "report-body.pdf"
 HEADER_PDF = OUT_DIR / "report-header.pdf"
@@ -25,7 +23,7 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 
 def _expected_header_page_count() -> int | None:
-    # Cross-checks the generated cover against config.typ's header-page-count.
+    # Cross-checks the header PDF against config.typ's header-page-count.
     match = re.search(r"header-page-count\s*=\s*(\d+)", CONFIG_TYP.read_text())
     return int(match.group(1)) if match else None
 
@@ -56,7 +54,7 @@ class BuildOrchestrator:
                 print(
                     f"\033[93mWARNING:\033[0m report-header.pdf has "
                     f"{len(header_reader.pages)} page(s) but config.typ's "
-                    f"header-page-count is {expected} — update the Typst cover "
+                    f"header-page-count is {expected} — update the header PDF "
                     "or config.typ."
                 )
             for i, page in enumerate(header_reader.pages):
@@ -77,11 +75,13 @@ class BuildOrchestrator:
         cmd = ["typst", "compile", str(BODY_TYP), str(BODY_PDF)]
         if self.strict:
             cmd[2:2] = ["--pdf-standard", "ua-1"]
-        try:
-            subprocess.run(
-                ["typst", "compile", str(HEADER_TYP), str(HEADER_PDF)],
-                check=True,
+        if not HEADER_PDF.is_file():
+            print(
+                f"\033[91mHEADER ERROR:\033[0m {HEADER_PDF} not found. "
+                "Add the editable header PDF before building."
             )
+            return
+        try:
             subprocess.run(cmd, check=True)
             self.merge_pdfs()
         except subprocess.CalledProcessError:
@@ -99,7 +99,9 @@ class TypstWatcher(FileSystemEventHandler):
         self.orch = orchestrator
 
     def _relevant(self, path: str) -> bool:
-        return path.endswith((".typ", ".bib"))
+        return path.endswith((".typ", ".bib")) or (
+            Path(path).resolve() == HEADER_PDF.resolve()
+        )
 
     def on_modified(self, event):
         if self._relevant(str(event.src_path)):
@@ -135,7 +137,11 @@ def main():
         handler = TypstWatcher(orchestrator)
         observer = Observer()
         observer.schedule(handler, str(ROOT_DIR / "src"), recursive=True)
-        print(f"\033[1mWATCHING:\033[0m {ROOT_DIR / 'src'}")
+        observer.schedule(handler, str(OUT_DIR), recursive=False)
+        print(
+            f"\033[1mWATCHING:\033[0m {ROOT_DIR / 'src'} and "
+            f"{HEADER_PDF}"
+        )
         observer.start()
         try:
             while True:
