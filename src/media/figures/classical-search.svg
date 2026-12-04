@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+  <defs>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #263746; }
+      .label { font: 17px Arial, sans-serif; fill: #263746; }
+      .small { font: 14px Arial, sans-serif; fill: #526977; }
+      .value { font: 700 18px Arial, sans-serif; fill: #263746; }
+      .grid { stroke: #d7e0e5; stroke-width: 1; }
+      .barA { fill: #6386a1; }
+      .barB { fill: #729780; }
+    </style>
+  </defs>
+  <rect width="1000" height="460" fill="#ffffff"/>
+  <text x="500" y="42" text-anchor="middle" class="title">Classical search on the eight-class instance</text>
+  <text x="500" y="70" text-anchor="middle" class="small">Counts are shown on a logarithmic scale because the search sizes differ greatly.</text>
+
+  <line x1="260" y1="110" x2="260" y2="360" class="grid"/>
+  <line x1="427" y1="110" x2="427" y2="360" class="grid"/>
+  <line x1="593" y1="110" x2="593" y2="360" class="grid"/>
+  <line x1="760" y1="110" x2="760" y2="360" class="grid"/>
+  <text x="260" y="386" text-anchor="middle" class="small">100</text>
+  <text x="427" y="386" text-anchor="middle" class="small">1,000</text>
+  <text x="593" y="386" text-anchor="middle" class="small">10,000</text>
+  <text x="760" y="386" text-anchor="middle" class="small">100,000</text>
+
+  <text x="40" y="177" class="label">Brute force</text>
+  <rect x="260" y="145" width="469" height="48" rx="7" class="barA"/>
+  <text x="740" y="177" class="value">65,536 evaluations</text>
+
+  <text x="40" y="287" class="label">Branch-and-bound</text>
+  <rect x="260" y="255" width="90" height="48" rx="7" class="barB"/>
+  <text x="363" y="287" class="value">345 nodes</text>
+
+  <text x="500" y="430" text-anchor="middle" class="small">Both methods prove the same optimum; branch-and-bound prunes partial schedules.</text>
+</svg>

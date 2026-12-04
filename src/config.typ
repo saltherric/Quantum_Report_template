@@ -2,7 +2,7 @@
 
 // -- Document --
 // PDF metadata and cover-page title.
-#let title = "A Comparative Study of Classical and Quantum Solvers for University Timetabling"
+#let title = "Comparing Classical and Quantum Solvers for University Timetabling on Real Data"
 
 // The generated cover PDF is overlaid onto the body's first N pages by build.py.
 // Keep this count equal to the page count of src/report-cover.typ.

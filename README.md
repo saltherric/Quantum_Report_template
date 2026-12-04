@@ -18,7 +18,7 @@ The report is built from two pieces:
 ### Header (cover page)
 `src/report-cover.typ` — edit the project title, names, lecturer, and date.
 `build.py` compiles this Typst cover to `out/report-header.pdf` before building
-the body and overlays it onto the leading placeholder page.
+the body and overlays it onto the leading page.
 
 > [!note]
 > `src/report-header.docx` is retained as a legacy CADT layout reference; the
@@ -36,9 +36,8 @@ title, fonts, colors, spacing, and heading-numbering format.
 `out/report-header.pdf` page count. `report.typ` derives its leading blank
 pages from it, and `build.py` warns if the counts disagree.
 
-The report chapters are project-specific drafts based on the supplied brief;
-replace marked gaps with verified implementation and experiment evidence
-before submission.
+The report chapters follow the CADT senior-report structure and summarize the
+project report in `resources/project-report-latest.pdf`.
 
 ## Building
 

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font: 700 25px Arial, sans-serif; fill: #263746; }
+      .label { font: 15px Arial, sans-serif; fill: #405564; }
+      .value { font: 700 14px Arial, sans-serif; fill: #263746; }
+      .small { font: 13px Arial, sans-serif; fill: #526977; }
+      .grid { stroke: #d7e0e5; stroke-width: 1; }
+      .ideal { fill: #6386a1; }
+      .mitigated { fill: #729780; }
+      .noisy { fill: #c28d48; }
+      .baseline { stroke: #9c6570; stroke-width: 2; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect width="1100" height="540" fill="#ffffff"/>
+  <text x="550" y="40" text-anchor="middle" class="title">Grover success probability under noise</text>
+  <text x="550" y="67" text-anchor="middle" class="small">Loose four-class instance; one iteration unless noted; 1,000 shots per measurement.</text>
+
+  <line x1="385" y1="100" x2="385" y2="430" class="grid"/>
+  <line x1="485" y1="100" x2="485" y2="430" class="grid"/>
+  <line x1="585" y1="100" x2="585" y2="430" class="grid"/>
+  <line x1="685" y1="100" x2="685" y2="430" class="grid"/>
+  <line x1="785" y1="100" x2="785" y2="430" class="grid"/>
+  <line x1="885" y1="100" x2="885" y2="430" class="grid"/>
+  <text x="385" y="454" text-anchor="middle" class="small">0</text>
+  <text x="485" y="454" text-anchor="middle" class="small">0.2</text>
+  <text x="585" y="454" text-anchor="middle" class="small">0.4</text>
+  <text x="685" y="454" text-anchor="middle" class="small">0.6</text>
+  <text x="785" y="454" text-anchor="middle" class="small">0.8</text>
+  <text x="885" y="454" text-anchor="middle" class="small">1.0</text>
+
+  <text x="25" y="133" class="label">Ideal circuit</text>
+  <rect x="385" y="112" width="491" height="27" rx="4" class="ideal"/>
+  <text x="884" y="132" class="value">0.981</text>
+
+  <text x="25" y="178" class="label">CX error 10^-4 · raw</text>
+  <rect x="385" y="157" width="261" height="27" rx="4" class="noisy"/>
+  <text x="654" y="177" class="value">0.521</text>
+
+  <text x="25" y="223" class="label">CX error 10^-4 · readout correction</text>
+  <rect x="385" y="202" width="269" height="27" rx="4" class="mitigated"/>
+  <text x="662" y="222" class="value">0.537</text>
+
+  <text x="25" y="268" class="label">CX error 10^-4 · ZNE linear</text>
+  <rect x="385" y="247" width="291" height="27" rx="4" class="mitigated"/>
+  <text x="684" y="267" class="value">0.581</text>
+
+  <text x="25" y="313" class="label">CX error 10^-4 · ZNE Richardson</text>
+  <rect x="385" y="292" width="376" height="27" rx="4" class="mitigated"/>
+  <text x="769" y="312" class="value">0.752</text>
+
+  <text x="25" y="358" class="label">CX error 10^-3 · raw</text>
+  <rect x="385" y="337" width="102" height="27" rx="4" class="noisy"/>
+  <text x="495" y="357" class="value">0.203</text>
+
+  <text x="25" y="403" class="label">Uniform random baseline</text>
+  <line x1="490.5" y1="385" x2="490.5" y2="415" class="baseline"/>
+  <text x="500" y="403" class="value">0.211</text>
+
+  <text x="610" y="500" class="small">Dashed line marks the random-valid probability of 0.211.</text>
+</svg>

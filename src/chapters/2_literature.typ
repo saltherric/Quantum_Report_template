@@ -1,19 +1,33 @@
 = LITERATURE REVIEW <ch_literature>
 
-This chapter gives a short introduction to the ideas behind the planned methods. The cited papers explain the algorithms in general; they do not contain results from this timetabling project.
+== University Timetabling
 
-== Classical Search
+Timetabling has long been studied as a combinatorial optimization problem. Even, Itai, and Shamir established the computational complexity of timetable and multicommodity-flow problems @even1976. Surveys by Schaerf and by Burke and Petrovic describe exact approaches such as constraint programming and branch-and-bound, as well as heuristic methods including local search and tabu search @schaerf1999 @burke2002.
 
-Brute force checks every possible schedule and keeps the one with the best score. It is straightforward to understand, but the number of schedules grows quickly as more classes or time slots are added.
+UniTime provides an open-source university timetabling system and real benchmark datasets. Its Purdue data includes courses, rooms, student conflicts, instructor information, and time and room preferences @unitime @muller2009. This project uses that benchmark rather than generating synthetic class relationships.
 
-Branch-and-bound also explores possible schedules, but can stop exploring a partial schedule when it cannot lead to a better answer than one already found. Its benefit depends on the rules and on how well the implementation can identify branches that are not worth checking.
+== Classical Exact Search
 
-== Grover Search and Grover Adaptive Search
+Land and Doig introduced branch-and-bound for discrete programming @land1960. It explores partial assignments and prunes a branch when a valid lower bound proves that no completion can improve the incumbent solution. Its worst-case complexity remains exponential, but effective bounds can substantially reduce practical search. In this project, brute force provides a simple exact reference, while branch-and-bound measures the value of pruning on the same cost function.
 
-Grover search is a quantum method for finding marked answers in a search problem. It increases the chance of measuring an answer marked by the search rule. The original paper describes the general search method @grover1996.
+== Grover Search and Unknown Solution Counts
 
-Grover Adaptive Search uses this idea for optimization. It repeatedly searches for an answer better than the best one found so far. The project plans to use it to look for schedules with a lower score @gilliam2021. Its success must still be measured using the actual project data and simulator.
+Grover's algorithm amplifies the probability of measuring a marked state using an oracle and a diffusion operation @grover1996. The query complexity is quadratic in the search-space size, and this bound is optimal for unstructured search @bennett1997 @zalka1999. The original method performs best when the number of marked states is known; Boyer, Brassard, Høyer, and Tapp show how randomized iteration counts can find a solution even when that number is unknown @boyer1998.
+
+Dürr and Høyer extend Grover search to minimum finding by repeatedly searching for a value below the best value found so far @durrhoyer1996. GAS applies this adaptive threshold idea to constrained optimization @gilliam2021. These methods motivate the project's quantum search solver, which classically verifies each measured candidate but does not enumerate all schedules to build its oracle.
+
+== Quantum Cost Encoding
+
+Gilliam, Woerner, and Gonciulea describe a cost-register construction for Grover Adaptive Search on constrained polynomial binary optimization problems @gilliam2021. Cost terms are added in the phase domain, transformed with an inverse QFT, compared with a threshold, and uncomputed. Draper's work provides the underlying quantum addition method @draper2000. This construction is relevant because the project's oracle is derived from constraint and preference terms rather than a precomputed list of good schedules.
 
 == Quantum Approximate Optimization Algorithm
 
-QAOA is a quantum method designed for optimization problems @farhi2014. It prepares candidate answers using a quantum circuit and uses a classical computer to adjust the circuit settings. The process is repeated and the measured candidates are checked against the project's scoring rules. QAOA is intended to find a good answer, but it does not automatically guarantee the best answer. Its result has to be compared with the exact result from brute force on this small problem.
+Farhi, Goldstone, and Gutmann introduced QAOA as alternating cost and mixer operations whose parameters are optimized classically @farhi2014. QAOA can produce approximate solutions, but low-depth circuits do not guarantee an optimum. Hadfield et al. develop constrained mixers for combinatorial problems, while Zhou et al. study parameter choices and performance for near-term implementations @hadfield2019 @zhou2020. Lucas surveys penalty-based Ising formulations for hard optimization problems @lucas2014. Here QAOA uses the same cost terms as the other solvers, enabling a direct comparison without claiming that the standard mixer preserves feasibility.
+
+== Noise and Error Mitigation
+
+Preskill describes the noisy intermediate-scale quantum (NISQ) setting, where imperfect gates limit useful circuit depth @preskill2018. Zero-noise extrapolation (ZNE) estimates noise-free expectation values from circuits run at amplified noise levels @temme2017 @kandala2019. Gate folding is one digital method for amplifying noise while preserving the ideal circuit operation @giurgica2020. Readout errors can be mitigated separately using calibration and matrix inversion @bravyi2021. These ideas inform the project's depolarizing-noise study, readout correction, ZNE, post-selection, and noise-aware GAS iteration cap.
+
+== Research Gap and Relevance
+
+Quantum scheduling studies have used different formulations and baselines, making direct comparisons difficult. This work narrows that gap by using real UniTime data, applying the same cost function to all four solvers, verifying the quantum oracle against the classical evaluator, and reporting simulator noise results. The instance is intentionally small enough for exact classical checking, so the results evaluate methods and resource trade-offs rather than claim quantum advantage.
