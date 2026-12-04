@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="500" viewBox="0 0 1260 500">
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#60788a"/>
@@ -12,11 +12,12 @@
       .blue { fill: #e7f0f7; stroke: #6486a0; }
       .green { fill: #e9f3ed; stroke: #6d947e; }
       .gold { fill: #fbf3e5; stroke: #bf9855; }
-      .arrow { stroke: #60788a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .arrow { stroke: #60788a; stroke-width: 3; fill: none; marker-end: url(#arrow); stroke-linecap: round; stroke-linejoin: round; }
+      .flow { stroke: #60788a; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     </style>
   </defs>
   <rect width="1200" height="500" fill="#ffffff"/>
-  <text x="600" y="42" text-anchor="middle" class="title">One timetable model, four solver routes</text>
+  <text x="630" y="42" text-anchor="middle" class="title">One timetable model, four solver routes</text>
 
   <rect x="35" y="105" width="190" height="112" class="box blue"/>
   <text x="130" y="145" text-anchor="middle" class="label">UniTime data</text>
@@ -33,30 +34,31 @@
   <text x="670" y="176" text-anchor="middle" class="body">Five hard rules</text>
   <text x="670" y="199" text-anchor="middle" class="body">Time preferences and cost</text>
 
-  <path d="M225 161 H265" class="arrow"/>
-  <path d="M495 161 H535" class="arrow"/>
-  <path d="M795 161 H825 V120 H850" class="arrow"/>
-  <path d="M825 161 V220 H850" class="arrow"/>
+  <rect x="860" y="80" width="310" height="80" class="box blue"/>
+  <text x="1015" y="113" text-anchor="middle" class="label">Classical</text>
+  <text x="1015" y="140" text-anchor="middle" class="body">Brute force · Branch-and-bound</text>
 
-  <rect x="850" y="80" width="310" height="80" class="box blue"/>
-  <text x="1005" y="113" text-anchor="middle" class="label">Classical</text>
-  <text x="1005" y="140" text-anchor="middle" class="body">Brute force · Branch-and-bound</text>
-
-  <rect x="850" y="180" width="310" height="80" class="box gold"/>
-  <text x="1005" y="213" text-anchor="middle" class="label">Quantum simulation</text>
-  <text x="1005" y="240" text-anchor="middle" class="body">GAS · QAOA</text>
+  <rect x="860" y="180" width="310" height="80" class="box gold"/>
+  <text x="1015" y="213" text-anchor="middle" class="label">Quantum simulation</text>
+  <text x="1015" y="240" text-anchor="middle" class="body">GAS · QAOA</text>
 
   <rect x="545" y="330" width="250" height="100" class="box"/>
   <text x="670" y="368" text-anchor="middle" class="label">Shared verification</text>
   <text x="670" y="398" text-anchor="middle" class="body">Re-score every candidate</text>
-  <path d="M1160 120 H1180 V285 H825 V365" stroke="#60788a" stroke-width="3" fill="none"/>
-  <path d="M1160 220 H1180 V285 H825" stroke="#60788a" stroke-width="3" fill="none"/>
-  <path d="M825 365 H795" class="arrow"/>
-
   <rect x="275" y="330" width="220" height="100" class="box green"/>
   <text x="385" y="368" text-anchor="middle" class="label">Compare evidence</text>
   <text x="385" y="398" text-anchor="middle" class="body">Quality, effort, noise</text>
+
+  <path d="M1225 120 V295 H840 V380 H795" class="arrow"/>
+  <path d="M225 161 H275" class="arrow"/>
+  <path d="M495 161 H545" class="arrow"/>
+  <path d="M795 161 H825" class="flow"/>
+  <path d="M825 120 V220" class="flow"/>
+  <path d="M825 161 V120 H860" class="arrow"/>
+  <path d="M825 161 V220 H860" class="arrow"/>
+  <path d="M1170 120 H1225" class="arrow"/>
+  <path d="M1170 220 H1225" class="arrow"/>
   <path d="M545 380 H495" class="arrow"/>
 
-  <text x="600" y="472" text-anchor="middle" class="small">Each solver uses the same selected classes and scoring rules.</text>
+  <text x="630" y="472" text-anchor="middle" class="small">Each solver uses the same selected classes and scoring rules.</text>
 </svg>

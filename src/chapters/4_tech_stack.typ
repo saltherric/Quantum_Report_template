@@ -1,4 +1,6 @@
-= TECHNOLOGIES <ch_technologies>
+== Tools and Technologies
+
+This section summarizes the software, libraries, and dataset used in the project, with a brief explanation of each role.
 
 #let tech-entry(path, alt, explanation) = block(breakable: false)[
   #figure(
@@ -15,11 +17,7 @@
   #explanation
 ]
 
-== Technologies and Their Roles
-
-The following tools appear in the implemented workflow. Each figure identifies a tool used by the team, and the text below explains its role in this study. Version numbers are included where available.
-
-== Programming Language
+=== Programming Language
 
 #tech-entry(
   "../media/technologies/python-logo.png",
@@ -27,15 +25,15 @@ The following tools appear in the implemented workflow. Each figure identifies a
   [Python 3.14 is the main implementation language. The data pipeline prepares the UniTime records, while the shared model evaluates schedules for both classical and quantum methods. The same environment also runs the experiments and API, which keeps the reported outputs tied to the solver implementation rather than a separate calculation.],
 )
 
-== Quantum Framework
+=== Quantum Framework
 
 #tech-entry(
   "../media/technologies/qiskit-logo.png",
   "Qiskit logo",
-  [Qiskit 2.6.2 builds and compiles the circuits used by the quantum experiments. Qiskit Aer 0.18.4 runs them in ideal statevector mode and in a noisy trajectory simulation; every quantum timing in the results is therefore a simulator timing, not a hardware benchmark.],
+  [Qiskit 2.6.2 builds and compiles the circuits used by the quantum experiments. Qiskit Aer 0.18.4 runs them in ideal statevector mode and in a noisy trajectory simulation; all reported quantum timings are simulator timings.],
 )
 
-== Supporting Libraries
+=== Supporting Libraries
 
 #tech-entry(
   "../media/technologies/numpy-logo.svg",
@@ -49,7 +47,7 @@ The following tools appear in the implemented workflow. Each figure identifies a
   [Matplotlib is the plotting library used to turn the saved experiment outputs into figures. Plots should be regenerated from the corresponding run data so that a displayed rate or comparison can be traced back to the experiment.],
 )
 
-== API and User Interface
+=== API and User Interface
 
 #tech-entry(
   "../media/technologies/fastapi-logo.png",
@@ -60,10 +58,10 @@ The following tools appear in the implemented workflow. Each figure identifies a
 #tech-entry(
   "../media/technologies/react-logo.svg",
   "React logo",
-  [React, Vite, and TypeScript form the project's web dashboard stack. Frontend work is paused, and the dashboard is not needed to run or interpret the solver experiments described here. Its status is stated explicitly so it is not mistaken for a completed part of the comparison.],
+  [React, Vite, and TypeScript form the project's web dashboard stack. The dashboard is integrated with the backend API and provides controls for GAS, QAOA, and branch-and-bound, but a full browser walkthrough remains unverified. It is outside the solver experiments, so its status does not affect the reported results.],
 )
 
-== Testing and Development Tools
+=== Testing and Development Tools
 
 #tech-entry(
   "../media/technologies/pytest-logo.png",
@@ -83,7 +81,7 @@ The following tools appear in the implemented workflow. Each figure identifies a
   [GitHub hosts the project repository and development history. Feature branches and reviewed changes keep experiment and implementation updates traceable.],
 )
 
-== Timetable Data Source
+=== Timetable Data Source
 
 #tech-entry(
   "../media/technologies/unitime-logo.png",

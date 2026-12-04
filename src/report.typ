@@ -29,10 +29,8 @@
 #include "chapters/1_introduction.typ"
 #include "chapters/2_literature.typ"
 #include "chapters/3_background.typ"
-#include "chapters/4_tech_stack.typ"
 #include "chapters/5_implementation.typ"
-#include "chapters/6_results.typ"
-#include "chapters/7_conclusion.typ"
+#include "chapters/5_conclusion.typ"
 //=============================================================================
 
 #set heading(numbering: none)

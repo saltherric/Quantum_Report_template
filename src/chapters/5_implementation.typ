@@ -1,65 +1,71 @@
 = IMPLEMENTATION <ch_implementation>
 
-== System Architecture
+This chapter presents the benchmark preparation, shared solver model, implementation, and measured results.
 
-The implementation separates data preparation, the shared problem model, solver implementations, and result reporting. A single validator and cost evaluator are used to check every returned timetable.
+== Data and Problem Setup
+
+The implementation separates data preparation, the shared timetable model, solver runs, and result reporting. One validator and cost evaluator check every candidate schedule.
 
 #figure(
   image("../media/figures/solver-workflow.svg", width: 100%, alt: "Workflow from UniTime source data through a shared timetable model to four solvers and common validation."),
   caption: [Shared data and validation path for all four solvers.],
 )
 
-== Real Data Pipeline
+The source is UniTime's `pu-fal07-cs` dataset: 630 classes, 72 rooms, 136 group constraints, and 2,003 students, paired with Purdue's committed solution. The pipeline cleans and validates the records before selecting a main eight-class instance and two four-class instances for oracle checks and noise experiments. To avoid false conflicts, repeated student-constraint identifiers are distinguished by their source position, and classes without listed instructors receive distinct synthetic instructor IDs. Each class keeps its original room; the quantum registers encode time slots.
 
-The source is the UniTime `pu-fal07-cs` dataset: 630 classes, 72 rooms, 136 group constraints, and 2,003 students, paired with Purdue's committed solution. The data pipeline acquires and verifies its inputs, extracts structured tables, cleans them, selects feasible real instances, validates them, and exports the selected data and reports.
+The shared model checks lecturer, room, and student-group conflicts, lecturer/course availability, and room availability. Hard-rule violations receive a penalty; real time preferences add smaller costs. Room preferences are constant because each class keeps its original room. On the main instance, the hard-rule penalty is five, greater than the maximum possible preference cost, and the exact optimum has cost three. The independent validator and cost evaluator agree on every tested schedule. Room availability is implemented but does not bind in the selected main instance, so no artificial restrictions are added.
 
-The pipeline handles reused identifiers carefully. Eighty student-conflict constraints share one source ID; grouping by that ID would combine unrelated constraints. The pipeline therefore keys constraints by their position in the source file. Missing instructors are not all assigned one shared identity, which would create false clashes. Instead, classes without a listed instructor use distinct synthetic instructor IDs.
+== Solver Implementation
 
-The slot model uses a weekday and time point. Classes selected together have compatible meeting patterns, so two classes assigned the same slot represent a real overlap. Each class keeps its Purdue room; only time slots are encoded by the quantum register.
+Brute force evaluates every slot assignment. Branch-and-bound assigns classes recursively, tries lower-cost slots first, and prunes a partial schedule only when its lower bound cannot improve the incumbent. Both methods are exact; classical searches are capped at 1,048,576 candidate schedules, with larger requests rejected using HTTP 422.
 
-The main instance uses UniTime class IDs 940, 1037, 1038, 1039, 1052, 1053, 1055, and 1056, with Friday slots at 07:30, 08:30, 11:30, and 16:30. It has four valid schedules among 65,536. The small instance uses IDs 940, 1037, 1038, and 1053; the loose instance uses 940, 948, 1037, and 1053. Both four-class instances use the small instance's four selected Friday time points.
+The GAS oracle uses data and cost registers. It adds conditional cost terms, subtracts a threshold, applies the inverse QFT, marks schedules below that threshold, and reverses the arithmetic to clear the cost register. Its rule-based construction does not enumerate schedules to build a table of answers. The main instance uses 16 data qubits and eight cost qubits; the compiled 24-qubit oracle has 35,100 CX gates and depth 61,498 per call.
 
-The pipeline validates schema, references, availability, qubit budget, Purdue's committed solution, and feasibility. A separate binding check disables one hard constraint at a time and recounts valid schedules. Four of the five rules affect the main instance. If lecturer conflicts are temporarily removed, eight schedules become valid; removing room conflicts raises that count to 160. Removing student-group conflicts or lecturer/course availability yields 10 or 864 valid schedules, respectively. Removing room availability leaves the count unchanged at four: the selected data contains no room-availability restriction that affects these classes. The rule remains implemented and tested, but the report does not add synthetic room restrictions to make it appear active.
+GAS begins with the hard-rule penalty as its threshold, selects randomized Grover iteration counts, and lowers the threshold when a cheaper measured schedule is found. Every candidate is evaluated classically. QAOA uses the same cost terms on the 16 data qubits, with a cost operation and RX mixer per layer and COBYLA to select the angles. The experiments use one to three layers, 512 shots per optimizer evaluation, and 4,096 shots in the final run; each sampled schedule is checked by the shared evaluator.
 
-== Constraints and Shared Cost Function
+== Experiments and Results
 
-The five hard rules are lecturer conflicts, room conflicts, student-group conflicts, lecturer/course availability, and room availability. Each hard-rule violation adds penalty P. Real time preferences add smaller non-negative soft costs. Room preferences are constant per class because each room is fixed, so they cannot affect which schedule is best.
+Four of the 65,536 main-instance schedules satisfy every hard rule, a random-valid rate of about 0.006%. The small and loose instances have valid rates of 14.1% and 21.1%, respectively. Both classical solvers find the exact minimum: brute force evaluates 65,536 main-instance schedules, while branch-and-bound proves the same optimum after 345 nodes. On each four-class instance, brute force evaluates 256 schedules; branch-and-bound visits 65 nodes on the small instance and 109 on the loose instance.
 
-Preference strengths are grouped into three small integer levels, with stronger preferences receiving larger weights. For each class, the best available time slot is assigned no preference cost. A hard-rule penalty is chosen to exceed the largest possible total preference cost; on the main instance that penalty is five, so any valid schedule is cheaper than any schedule that breaks a hard rule. The independent validator and cost evaluator agree on every schedule in the tested datasets. The exact best main-instance schedule has cost three.
+The rule-based oracle uses more CX gates than a truth-table oracle, which encodes a classically precomputed list of answers. It uses 9,184 gates versus 6,120 on the small instance, and 35,100 versus 3,368 on the main instance. The comparison makes the trade-off explicit: the rule-based oracle avoids enumerating the answer set in advance, but requires a larger circuit.
 
 #figure(
-  image("../media/figures/cost-terms.svg", width: 100%, alt: "Counts of main-instance cost terms for lecturer, room, student-group, availability and time-preference constraints."),
-  caption: [Hard-rule and preference terms in the shared cost model.],
+  image("../media/chart_oracle_cx.png", width: 100%, alt: "Grouped bar chart comparing CX-gate counts for truth-table and rule-based oracles on the small and main instances."),
+  caption: [Oracle CX-gate counts by implementation.],
 )
 
-== Classical Solvers
+GAS found the main-instance optimum in all three runs, using 29, 57, and 189 oracle calls (mean 91.7). Its first valid measurement in each run was optimal. On the loose instance it found the optimum in four of five runs.
 
-Brute force enumerates every possible slot assignment, evaluates its cost, and records the optimum. The exact branch-and-bound solver assigns classes recursively, trying lower-cost slots first. At each node it adds the fixed cost to a lower bound for unassigned classes; branches whose bound cannot improve the incumbent are pruned. Since all terms are non-negative, this bound preserves exactness.
+#figure(
+  image("../media/chart_gas_seeds.png", width: 100%, alt: "Bar chart of main-instance GAS oracle calls by seed: 189, 57, and 29, with an approximate 100-call estimate."),
+  caption: [GAS oracle calls by seed.],
+)
 
-Classical searches are limited to 1,048,576 candidate schedules. Larger requests are rejected with HTTP 422 rather than allowed to run without bound.
+QAOA found the main-instance optimum in none of five one-layer runs, two of five two-layer runs, and three of five three-layer runs. About 0.04% of its main-instance samples were valid, above the 0.006% random baseline. On the loose instance, its valid rate increased from 40% at one layer to 48% at three layers, compared with a 21.1% random baseline; all five runs at each tested depth found the optimum. Three-layer QAOA uses 2,976 CX gates, compared with about 35,200 for one GAS iteration.
 
-== Rule-Based Threshold Oracle
+The noise experiments use depolarizing error p on CX gates, p/10 on single-qubit gates, and readout error 0.01 per measured bit. They are limited to the eight-data-qubit loose instance because noisy simulation of the main 24-qubit GAS circuit is too expensive. At CX error 10⁻⁴, the noise-aware cap allows at most one Grover iteration; at 10⁻³, it allows none. With one iteration, the ideal success rate of 0.981 falls to 0.521 at 10⁻⁴ and 0.203 at 10⁻³, near or below the 0.211 random baseline.
 
-The GAS oracle uses a data register for class slots and a cost register for the accumulated cost. For a threshold, the circuit adds each conditional cost term using phase rotations, subtracts the threshold, applies the inverse QFT, and flips the phase when the resulting signed value is negative. It then reverses the arithmetic so the cost register is returned to zero. The marked schedules are those whose cost is below the threshold.
+#figure(
+  image("../media/chart_noise_vs_k.png", width: 100%, alt: "Line chart of valid-schedule share for zero to three Grover iterations under ideal conditions and two CX error rates, with a random-guess baseline."),
+  caption: [Valid-schedule share by Grover iteration.],
+)
 
-The cost register is sized to prevent overflow. The main and small instances use eight cost qubits; the loose instance uses seven. The main oracle therefore uses 24 qubits in total, comprising 16 data and eight cost qubits. Its compiled circuit has 35,100 CX gates and depth 61,498 per oracle call. Unlike the earlier truth-table oracle, it is built directly from the cost rules: it does not first enumerate the schedules or need the number of valid answers.
+At 10⁻⁴, Richardson extrapolation estimates a 0.752 success rate, compared with 0.581 from linear extrapolation; at 10⁻³, neither method restores the lost signal. Three-layer QAOA retains a 0.427 valid-sample rate against an ideal rate of 0.480; readout correction and extrapolation raise the estimate to 0.477. Values beyond the noise-aware Grover cap are diagnostic comparisons, not permitted settings.
 
-Correctness tests compare the oracle's phase with the classical predicate and verify that the cost register is uncomputed. The small instances are tested over all 256 schedules at multiple thresholds; the main instance is checked over all 65,536 schedules at the hard-rule penalty. The tests also confirm that oracle construction and GAS do not invoke brute-force enumeration.
+#figure(
+  image("../media/chart_mitigation.png", width: 100%, alt: "Bar chart comparing ideal, raw noisy, readout-corrected, linear-extrapolated, and Richardson-extrapolated valid-schedule rates for one Grover iteration at CX error 10 to the minus four."),
+  caption: [Valid-schedule rates after noise mitigation.],
+)
 
-== Grover Adaptive Search
+Effort units differ by method and should not be treated as equivalent. On the main instance, GAS reaches the optimum in all three runs with a mean of 91.7 oracle calls, but simulated runs take 12–72 minutes. Three-layer QAOA reaches the optimum in three of five runs, averaging 60.8 final circuit runs of 512 shots. At this scale, the exact classical methods remain more practical; the simulator experiments show trade-offs in oracle size, circuit depth, sampling, and noise.
 
-GAS starts with the hard-rule penalty as its threshold, so the first search asks for any valid schedule. It selects a randomized number of Grover iterations using the BBHT approach, measures one schedule, evaluates that schedule classically, and lowers the threshold when a better candidate is found. The search stops after the configured rounds without improvement. Its effort is the total number of oracle calls across rounds; circuit runs are reported separately.
+#figure(
+  image("../media/chart_effort_main.png", width: 100%, alt: "Log-scale horizontal bar chart comparing main-instance effort: 65,536 brute-force evaluations, 345 branch-and-bound nodes, 91.7 mean GAS oracle calls, and 60.8 mean three-layer QAOA circuit runs."),
+  caption: [Solver effort on the main instance.],
+)
 
-== QAOA
+== Verification and Reproducibility
 
-QAOA uses the same cost terms on the 16 data qubits. Each layer applies a cost operation followed by an RX mixer; a classical COBYLA optimizer adjusts the angles. The experiments compare circuits with one, two, and three layers, using 512 shots per optimizer evaluation and 4,096 shots in the final run. QAOA may return invalid candidates, so every sample used in the comparison is checked by the shared evaluator.
+Oracle tests compare its phase with the classical threshold predicate and confirm that the cost register is cleared. They cover all 256 schedules in both small instances at multiple thresholds and all 65,536 main-instance schedules at the hard-rule penalty. The tests also confirm that oracle construction and GAS do not invoke brute-force enumeration.
 
-== Noise Model and Mitigation
-
-The noise experiments use a depolarizing error rate p on each CX gate, p/10 on single-qubit gates, and readout error 0.01 per measured bit. Noisy simulation is limited to the eight-data-qubit loose instance because trajectory simulation of the main 24-qubit GAS circuit is too expensive.
-
-The noise-aware GAS cap limits the number of iterations so that the estimated preparation and gate errors remain within a budget of about one expected error. ZNE uses gate folding at noise scales of one, three, and five, then applies readout correction and linear or Richardson extrapolation. Every measured schedule is rechecked classically; mitigation estimates success rates and does not turn a single noisy measurement into a verified answer.
-
-== Testing and Reproducibility
-
-The automated test suite has 134 passing tests covering data preparation, cost evaluation, classical search, oracle behavior, GAS, QAOA, noise, mitigation, API validation, and comparison output. Experiments write Markdown and CSV results so figures can be regenerated from their run data. The measured values reported in Chapter VI are simulator results.
+The automated suite has 134 passing tests covering data preparation, cost evaluation, classical search, oracle behavior, GAS, QAOA, noise, mitigation, API validation, and comparison output. Experiments save Markdown and CSV results so the figures can be regenerated from their run data. All reported quantum results and timings come from the stated simulator configurations.

@@ -45,12 +45,17 @@
 
 #let centered-unnumbered-header(body) = {
   show heading: it => {
-    set text(size: heading-size-chapter)
-    pagebreak(weak: true)
-    // CONFIGURE: extra spacing below headings containing Khmer script; drop
-    // this branch if the report doesn't need Khmer text
-    let has-khmer = repr(it.body).contains(regex("[\u{1780}-\u{17FF}]"))
-    align(center, block(below: if has-khmer { 2.5em } else { 2em }, it.body))
+    if it.level == 1 {
+      set text(size: heading-size-chapter)
+      pagebreak(weak: true)
+      // CONFIGURE: extra spacing below headings containing Khmer script; drop
+      // this branch if the report doesn't need Khmer text
+      let has-khmer = repr(it.body).contains(regex("[\u{1780}-\u{17FF}]"))
+      align(center, block(below: if has-khmer { 2.5em } else { 2em }, it.body))
+    } else {
+      set text(size: heading-size-section)
+      block(above: 1.2em, below: 1.5em, it.body)
+    }
   }
 
   body
